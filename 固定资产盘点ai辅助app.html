@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102c4b"><title>杭州工厂固定资产AI辅助盘点</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{font-size:15px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-rows:auto minmax(0,1fr) auto}.topin,.modeCard,.statTop,.asset .top,.asset .foot,.metaRow{display:flex}.topin,.modeCard,.asset .foot{align-items:center}.brand,.mb,.asset .info{flex:1;min-width:0}.brand h1{margin:0}.iconBtn{border:1px solid}.logo{display:grid;place-items:center;font-size:12px;font-weight:800;border-radius:8px;background:#29486c}.view[hidden]{display:none}main{overflow:auto}.card,.modeCard{background:#fff;border:1px solid var(--line);border-radius:var(--r)}.statTop,.metaRow{justify-content:space-between}.track{border-radius:99px}.statGrid,.modeGrid,.nav,.filters,.asset .grid,.sheetActions,.fieldRow{display:grid}.statGrid,.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.statGrid{text-align:center}.statGrid b{display:block}.modeCard{width:100%;text-align:left}.modeCard .mi{display:grid;place-items:center;flex:none}.modeCard .mb b,.modeCard .mb small,.asset .grid b{display:block}.modeCard .go{color:var(--brand)}.modeCard small,.metaRow span,.previewNote,.listMeta,.asset .grid,.hint,.fieldRow small{color:var(--muted)}.nav{background:#fff;border-top:1px solid var(--line)}.nav button{border:0;background:transparent;color:var(--muted);font-weight:700}.search,.filters select,.btn,.historyBtn,.smallBtn{border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px}.search{width:100%}.filters,.asset .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.asset .grid{font-size:11px}.asset .grid b{font-size:13px;color:var(--text)}.asset .idx,.pill{padding:5px 8px;border-radius:8px;font-size:12px}.asset .nm,.btn,.tag{font-weight:800}.asset .foot{gap:8px;border-top:1px solid var(--line);padding-top:9px}.pill.rem{background:var(--warnbg);color:var(--warn)}.mask{position:fixed;inset:0;display:flex;align-items:flex-end}.mask[hidden]{display:none}.sheet{background:#fff;width:100%;max-height:92dvh;overflow:auto}.sheet h2,.sheet .hint{margin-top:0}.closeX{border:0;border-radius:50%;float:right;font-size:20px}.fieldRow{align-items:center;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.fieldRow .vals small{display:block}.fieldRow .vals div{overflow-wrap:anywhere}.tag{padding:4px 7px;border-radius:8px;background:#eef2f7;font-size:11px}.sheetActions{gap:8px}.previewNote{font-size:12px;margin:0 0 12px}
+
+
+.view{display:none}.view.active{display:block}.mask{display:none;z-index:50}.mask.open{display:flex}.mask .center{text-align:center}.iconBtn{display:grid;place-items:center}.logo{background:transparent}.logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}.track{overflow:hidden}.fill{height:100%;width:0}.card{min-width:0}.filters .reset,.sheetActions .full{grid-column:1/-1}.sheet>button.full{margin-bottom:8px}.asset .top{align-items:flex-start}.asset .idx{flex:none}.asset .grid>div{min-width:0}.pill.done,.tag.ok{background:var(--okbg);color:var(--ok)}.pill.exc,.tag.no{background:var(--badbg);color:var(--bad)}.pager{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:14px}.pager button{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}.pager button.active{background:var(--brand);color:#fff}.pager button:disabled{opacity:.45}.pageInfo,.empty{text-align:center;color:var(--muted);margin-top:8px}.empty{padding:36px 8px}.empty span{display:block;font-size:30px}.fieldRow.diff{border-color:#edb8bd;background:#fff8f8}.summary,.banner,.found{padding:11px 12px;border-radius:12px;margin:0 0 12px;font-size:13px}.summary{font-weight:800;text-align:center}.summary small{display:block;font-weight:500;margin-top:3px}.summary.ok{background:var(--okbg);color:var(--ok)}.summary.fail,.found.fail,.banner.err{background:var(--badbg);color:var(--bad)}.found{background:#eaf2ff;color:var(--brand);font-weight:700}.banner{background:var(--warnbg);color:var(--warn)}.photoThumb{width:100%;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}.editGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.field input{width:100%;height:46px;border:1px solid var(--line);border-radius:11px;padding:0 10px}.hist{padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:9px}.hist .t{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-bottom:6px}.hist .d{font-size:13px;overflow-wrap:anywhere}.wait{position:fixed;inset:0;display:none;place-items:center;background:#0c1b32a3;z-index:90;padding:20px}.wait.open{display:grid}.waitBox{width:min(320px,100%);padding:24px;background:#fff;border-radius:18px;text-align:center}.waitBox p{font-size:13px;color:var(--muted);margin:6px 0 0}.spin{width:36px;height:36px;border:4px solid #dcecf3;border-top-color:var(--brand);border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.toast{position:fixed;z-index:95;bottom:85px;left:50%;transform:translateX(-50%);padding:9px 15px;border-radius:30px;background:#102440;color:#fff;font-size:13px;max-width:90%;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}.toast.show{opacity:1}#scanVideo{width:100%;aspect-ratio:3/4;object-fit:cover;background:#061c26;border-radius:12px}.sheet .btn.full{width:100%}@media(min-width:720px){.filters .reset{grid-column:auto}}
+
+/* Asset inventory / visual layer only. Load after the original stylesheet. */
+:root{
+  --bg:#f2f5f9;--card:#fff;--text:#17263b;--muted:#53667d;--line:#e0e7f0;
+  --brand:#0754c6;--brand2:#087986;--ok:#116145;--okbg:#e6f6ef;
+  --warn:#805000;--warnbg:#fff3da;--bad:#a0262d;--badbg:#fceef0;
+  --shadow:0 3px 12px rgba(22,45,77,.045);--r:16px;
+  --ui-max:1120px;--ui-side:clamp(14px,3.4vw,32px);
+}
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg)}
+.app{height:100vh;height:100dvh}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2670df;outline-offset:2px}
+button:disabled{cursor:not-allowed}
+/* Scope header styling so that the asset card's nested .top stays neutral. */
+.app>header.top{background:#102440;color:#fff;box-shadow:none;border-bottom:1px solid #203959;padding:calc(12px + env(safe-area-inset-top)) var(--ui-side) 12px}
+.topin{max-width:var(--ui-max);margin-inline:auto;gap:9px}
+.logo{width:clamp(42px,12vw,92px);min-width:0;height:30px;flex:none}
+.brand{padding-left:0}.brand h1{font-size:clamp(13px,2.5vw,18px);letter-spacing:.015em;white-space:normal;line-height:1.3}
+.brand p{font-size:11px;line-height:1.4;margin:3px 0 0;color:#bacce1;white-space:normal}
+.iconBtn{width:44px;height:44px;color:#ebf3ff;background:#203857;border-color:#46607f;border-radius:12px;font-size:19px}
+.iconBtn:hover{background:#2b486d}.iconBtn:focus-visible{outline-color:#a8ccff}
+main{padding:18px var(--ui-side) 26px;scrollbar-gutter:stable}
+.view{max-width:var(--ui-max);margin-inline:auto}
+.card{box-shadow:var(--shadow)}.pad{padding:18px}
+/* Dashboard: one strong visual anchor, followed by the two inventory routes. */
+.statCard{position:relative;isolation:isolate;overflow:hidden;padding:clamp(17px,4vw,28px);margin-bottom:22px;background:linear-gradient(120deg,#122844,#193e69);color:#fff;border:1px solid #224c7a;border-radius:22px;box-shadow:0 8px 18px #142d4e18}
+.statCard::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;background:radial-gradient(ellipse at 100% 0%,#2b79bd70,transparent 58%)}
+.statTop{align-items:center;gap:12px}.statTop span{font-size:14px;font-weight:700;color:#dbe8fa}
+.statTop b{font-size:clamp(34px,8vw,55px);font-variant-numeric:tabular-nums;letter-spacing:-.045em;color:#fff}
+.track{height:8px;background:#ffffff36;margin:14px 0 15px}.fill{background:linear-gradient(90deg,#8bbdff,#66e5c4)}
+.statGrid{gap:8px}.statGrid div{background:#0d223f5c;border:1px solid #ffffff25;border-radius:12px;padding:10px 3px}
+.statGrid b{font-size:clamp(19px,4.3vw,27px);font-variant-numeric:tabular-nums;line-height:1.15}
+.statGrid small{font-size:11px;color:#d6e2f3}.statGrid .done b{color:#9cf0cf}.statGrid .exc b{color:#ffbac2}.statGrid .rem b{color:#ffe0a3}
+.sectionTitle{font-size:15px;color:#263a55;margin:0 0 10px;font-weight:800}
+.modeGrid{gap:10px;margin-bottom:16px}.modeCard,.modeCard.quick{padding:15px 14px;gap:12px;min-height:93px;transition:background .16s,border-color .16s;box-shadow:var(--shadow);color:var(--text)}
+.modeCard{background:#fff}.modeCard.quick{background:#edf6ff;border-color:#aac9ee}.modeCard:hover{border-color:#739bc7}.modeCard.quick:hover{background:#e4f0ff}
+.modeCard .mi,.modeCard.quick .mi{width:46px;height:46px;border-radius:12px;background:#edf1f7;color:#214368}
+.modeCard.quick .mi{background:#d6e8ff;color:#0754c6}
+/* Decorative CSS icons; the original element text is kept intact. */
+.modeCard .mi,.nav button span{font-size:0;position:relative}
+.modeCard .mi::before,.nav button span::before{content:"";display:block;width:22px;height:22px;background:currentColor;mask:var(--icon) center/contain no-repeat;-webkit-mask:var(--icon) center/contain no-repeat}
+#modeList{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='5' width='14' height='16' rx='2'/%3E%3Crect x='9' y='3' width='6' height='4' rx='1' fill='black'/%3E%3Cpath d='M9 12h6m-6 4h6'/%3E%3C/svg%3E")}
+#modeQuick{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M7 9v6m3-6v6m4-6v6m3-6v6'/%3E%3C/svg%3E")}
+.modeCard .mb b{font-size:16px}.modeCard .mb small{font-size:12px;line-height:1.5;margin-top:4px}.modeCard .go{font-size:26px;line-height:1;font-weight:400}
+.metaCard{padding:16px}.metaCard h3,.pad h3{color:#253b59}.metaRow{padding:7px 0;border-bottom-style:solid}.metaRow b{overflow-wrap:anywhere;word-break:normal}
+/* List and asset tiles. */
+.toolbar{margin-bottom:8px}.search{height:48px}.filters{gap:8px}.filters select{height:44px;color:var(--text);min-width:0}.filters .reset{height:44px;min-height:44px}
+.listMeta,.pageInfo{font-variant-numeric:tabular-nums}
+.asset{padding:14px;margin-bottom:9px}.asset .top{background:none;color:inherit;box-shadow:none;padding:0;gap:10px}.asset .idx{background:#eaf1fb;border-radius:8px;color:#204b87;font-variant-numeric:tabular-nums}
+.asset .nm{white-space:normal;overflow-wrap:anywhere;line-height:1.35;margin-bottom:9px}.asset .grid{gap:7px 10px}.asset .grid b{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.asset .foot{flex-wrap:wrap;margin-top:12px}.smallBtn,.historyBtn{min-height:44px;padding:5px 12px;border-radius:10px;font-size:12px}
+.smallBtn{background:#eef5ff;border-color:#c5daf4}.historyBtn{margin-left:auto}.smallBtn{margin-left:0}
+.pill,.tag{white-space:nowrap}.pager button{height:44px;min-width:44px}
+/* Bottom navigation and overlay surfaces. */
+.nav{gap:4px;padding:5px max(var(--ui-side),calc((100% - var(--ui-max))/2)) calc(5px + env(safe-area-inset-bottom));box-shadow:0 -2px 14px #142d4e08}
+.nav button{border-radius:11px;min-height:52px;padding:5px 2px;font-size:12px}.nav button.active{background:#eaf2ff;color:#084cae}
+.nav button span{height:23px;display:grid;place-items:center;margin-bottom:2px}
+.nav [data-view='viewHome']{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='m3 11 9-7 9 7v9h-6v-6H9v6H3z'/%3E%3C/svg%3E")}
+.nav [data-view='viewList']{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='5' y='4' width='14' height='16' rx='2'/%3E%3Cpath d='M9 9h6m-6 3h6m-6 3h6'/%3E%3C/svg%3E")}
+.nav [data-view='viewMe']{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M5 20v-1a7 7 0 0 1 14 0v1z'/%3E%3C/svg%3E")}
+.mask{background:#0c1b32a3;justify-content:center}.sheet{max-width:620px;border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sheet h2{font-size:20px;line-height:1.4;margin-right:50px}.sheet.center h2{margin-right:0}.sheet .hint{font-size:13px;line-height:1.55}
+.closeX{width:44px;height:44px;background:#eef2f8}.btn{min-height:46px;color:var(--text);max-width:100%}.btn.primary{background:var(--brand);color:#fff}.btn.primary:hover{background:#0346a9}
+.sheet>button.full{width:100%}.sheetActions{grid-template-columns:repeat(2,minmax(0,1fr))}.sheetActions .btn{white-space:normal;padding:6px 8px}
+.photoThumb{max-height:clamp(150px,32dvh,280px);object-fit:contain;background:#eef2f7}
+.fieldRow{grid-template-columns:68px minmax(0,1fr) auto;line-height:1.35;gap:7px;padding:10px}.fieldRow .vals .local{color:#284e7d}.fieldRow b small{display:block;margin-top:4px}
+#scanVideo{max-height:62dvh}.historyBtn:hover,.btn:not(.primary):hover,.smallBtn:hover{background:#eaf1fa}
+@media (min-width:720px){
+  main{padding-top:26px}.modeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.modeCard{min-height:110px;padding:18px}.filters{grid-template-columns:repeat(3,minmax(0,1fr)) auto}.filters .reset{grid-column:auto}
+  #assetList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.asset{margin:0}.mask{align-items:center;padding:20px}.sheet{border-radius:22px}.nav button{min-height:54px}
+}
+@media (max-width:360px){.brand p{font-size:10px}.topin{gap:5px}.asset .foot{gap:6px}.fieldRow{grid-template-columns:56px minmax(0,1fr) auto}.sheet{padding-inline:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.spin{animation:none}}
+
+@supports not ((mask: none) or (-webkit-mask: none)) {
+  .modeCard .mi,.nav button span{font-size:20px}
+  .modeCard .mi::before,.nav button span::before{display:none}
+}
+
+[hidden]{display:none!important}
+#noticeMask{z-index:70}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+
+/* Management console palette, with the original light progress panel. */
+:root{
+  --bg:#f2f5f8;--card:#fff;--text:#13253b;--muted:#52657c;--line:#d2deec;
+  --brand:#125d9e;--brand2:#087986;--ok:#087443;--okbg:#e9f8f0;
+  --warn:#805000;--warnbg:#fff5df;--bad:#b42318;--badbg:#fff0ef;
+  --shadow:0 2px 8px rgba(19,52,86,.035);--r:12px;
+  --panel-tint:#e9f0f7;--neutral:#edf1f5;--focus:#216ba6;
+}
+body{font-family:'Segoe UI','Microsoft YaHei','PingFang SC',system-ui,sans-serif;line-height:1.5}
+.app>header.top{background:#102c4b;border-bottom:1px solid #1b3858}
+.brand h1{font-weight:750;letter-spacing:0}.brand p{color:#d4e4f3}
+.iconBtn{background:#ffffff16;border-color:#ffffff40;border-radius:999px}.iconBtn:hover{background:#ffffff28}
+button:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--focus)}
+.statCard{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(15px,3vw,22px);margin-bottom:16px}
+.statCard::before{content:none}
+.statTop{align-items:flex-end}.statTop span{font-size:12px;color:var(--muted)}
+.statTop b{color:var(--brand);font-size:clamp(27px,5vw,36px);letter-spacing:0}
+.track{height:8px;background:#e4edf2;border-radius:99px;margin:11px 0 8px}
+.fill{background:linear-gradient(90deg,#08729d,#39b980);border-radius:99px;transition:width .4s}
+.statGrid{gap:8px}.statGrid div{background:#f6fafc;border:0;border-radius:10px;padding:9px 4px}
+.statGrid b{font-size:clamp(19px,4vw,24px)}.statGrid small{color:var(--muted)}
+.statGrid .done b{color:var(--ok)}.statGrid .exc b{color:var(--bad)}.statGrid .rem b{color:var(--warn)}
+.sectionTitle,.metaCard h3,.pad h3{color:var(--text)}
+.modeCard,.modeCard.quick{border-color:var(--line);background:#fff;border-radius:var(--r)}
+.modeCard.quick{border-color:#a8bfd8}.modeCard:hover,.modeCard.quick:hover{background:#f4f8fc;border-color:#819fbd}
+.modeCard .mi,.modeCard.quick .mi{background:#e6eff8;color:var(--brand);border-radius:9px}
+.modeCard.quick .mi{background:var(--brand);color:#fff}
+.metaRow{border-color:#e6edf5}.metaCard h3,.pad h3{margin:0 0 8px;font-size:15px}
+.search,.filters select,.field input{background:#fff;border-color:#c5d3e3;border-radius:8px}
+.search::placeholder{color:#637287}
+.btn,.smallBtn,.historyBtn,.pager button{border-radius:8px}
+.btn.primary,.pager button.active{background:var(--brand);color:#fff}.btn.primary:hover{background:#104e86}
+.filters .reset,.historyBtn{background:#e5eef7;color:#1c527e;border-color:transparent}
+.smallBtn{background:#fff;border-color:#a8c2dd;color:var(--brand)}
+.asset .top{background:none}.asset .idx{background:var(--panel-tint);color:var(--brand)}
+.asset .foot{border-color:#e5edf5}.pill.rem{background:var(--neutral);color:var(--muted)}
+.nav{border-top-color:var(--line)}.nav button{border-radius:8px}.nav button.active{background:#e6eff8;color:var(--brand)}
+.sheet{border-radius:14px 14px 0 0}.closeX{background:#e8eff6;color:#274963}
+.found{background:var(--panel-tint);color:#1b537d}.found.fail{background:var(--badbg);color:var(--bad)}
+.photoThumb{background:#f1f5f9}.fieldRow .vals .local{color:#244a72}.fieldRow b small{color:#655931}
+@media (min-width:720px){.sheet{border-radius:14px}.asset .grid{row-gap:8px}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+
+
+/* Compact header and photo-only quick inventory */
+#modeQuick .mi::before{display:none}#modeQuick .mi svg{width:25px;height:25px}
+.app>header.top .iconBtn{width:32px;height:32px;min-width:32px;padding:0;font-size:16px;line-height:1}
+.app>header.top .topin{gap:8px}
+#setupMask .sheetActions .btn{margin:0}
+#quickMask .sheet{max-width:660px}
+#quickMask .hint{margin-bottom:12px}
+.photoLauncher{display:flex;width:100%;min-height:100px;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:#edf4fb;border:1px dashed #9ab8d5;border-radius:12px;color:var(--brand);font-weight:750;margin:0 0 12px;padding:10px}
+.photoLauncher svg,#modeQuick .mi svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.cropStage{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:#e9f0f7;border-radius:10px;padding:6px;margin-bottom:10px}
+.cropSurface{position:relative;display:inline-block;max-width:100%;overflow:hidden;line-height:0;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.cropSurface img{display:block;width:auto;height:auto;max-width:100%;max-height:min(47dvh,420px);object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.cropBox{position:absolute;border:2px solid #fff;outline:1px solid #1595ff;box-shadow:0 0 0 9999px rgba(10,28,49,.5);pointer-events:none}
+.cropBox::before,.cropBox::after{content:'';position:absolute;width:12px;height:12px;border-color:#fff;border-style:solid}
+.cropBox::before{top:0;left:0;border-width:3px 0 0 3px}.cropBox::after{bottom:0;right:0;border-width:0 3px 3px 0}
+.cropTools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.cropTools .btn{min-height:40px;flex:1 1 auto;font-size:13px}
+#quickConfirm{width:100%}#quickConfirm:disabled{opacity:.58}
+#quickMask .cropNote{margin:0 0 8px;color:var(--muted);font-size:12px}
+#quickMsg{min-height:1.45em;margin:0 0 6px;color:var(--bad);font-size:12px}
+
+</style></head><body>
+<div class="app"><header class="top"><div class="topin"><div class="logo"><img alt="杭州工厂固定资产AI辅助盘点 Logo" src="https://0b2c7173d842e6e8a86066bea620d5.13.environment.api.powerplatform.com/powerautomate/automations/direct/workflows/bf91d62f2ed14025a8bb9bf34dfccc7a/triggers/manual/paths/invoke?api-version=1&amp;sp=%2Ftriggers%2Fmanual%2Frun&amp;sv=1.0&amp;sig=5qUN9K8g0-9_VoPh-X7JP8-iAc2PPtDyucJAEEB0_No&amp;fileid=7ca691d1-b6d6-4acb-b2f6-657c5c78ecc1"></div><div class="brand"><h1>杭州工厂固定资产AI辅助盘点</h1><p>拍照后一次点击完成识别、检索与逐字段核对</p></div><button class="iconBtn" id="refreshBtn" title="刷新清单">⟳</button><button class="iconBtn" id="settingBtn" title="设置">⚙</button></div></header>
+<main><section class="view active" id="viewHome">
+<div id="noListBanner" class="banner err" hidden>当前用户组暂无启用的资产清单，请先在管理界面上传并启用清单。</div>
+<div class="card statCard"><div class="statTop"><span>盘点进度</span><b id="rate">0%</b></div><div class="track"><div class="fill" id="fill"></div></div><div class="statGrid"><div class="done"><b id="cntDone">0</b><small>已完成</small></div><div class="exc"><b id="cntExc">0</b><small>有差异</small></div><div class="rem"><b id="cntRem">0</b><small>待盘点</small></div></div></div>
+<div class="sectionTitle">选择盘点方式</div><div class="modeGrid"><button class="modeCard quick" id="modeQuick"><span class="mi" aria-hidden="true" style="--icon:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="M8 8.5h2l1-1.5h2l1 1.5h2a1 1 0 0 1 1 1V15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="12.2" r="2"/></svg></span><span class="mb"><b>快速盘点</b><small>拍照或选图，框选一张资产标签后开始识别</small></span><span class="go" aria-hidden="true">›</span></button><button class="modeCard" id="modeList"><span class="mi" aria-hidden="true">📋</span><span class="mb"><b>清单盘点</b><small>按清单逐项盘点，支持搜索、责任部门与车间筛选，默认分页</small></span><span class="go" aria-hidden="true">›</span></button></div>
+<div class="card metaCard" id="metaCard" hidden><h3>当前清单</h3><div class="metaRow"><span>清单名称</span><b id="mName">-</b></div><div class="metaRow"><span>源文件</span><b id="mFile">-</b></div><div class="metaRow"><span>资产数量</span><b id="mCount">-</b></div><div class="metaRow"><span>上传信息</span><b id="mUpload">-</b></div></div></section>
+<section class="view" id="viewList"><div class="toolbar"><input class="search" id="search" aria-label="搜索资产" placeholder="检索名称、资产编号、设备编号、部门、条码"></div><div class="filters"><select id="fStatus" aria-label="盘点状态"><option value="all">全部状态</option><option value="rem">待盘点</option><option value="done">已完成</option><option value="exc">有差异</option></select><select id="fDept" aria-label="责任部门"><option value="all">全部责任部门</option></select><select id="fShop" aria-label="车间"><option value="all">全部车间</option></select><button class="btn reset" id="resetFilter">重置筛选</button></div><div class="listMeta" id="listMeta"></div><div id="assetList"></div><div class="empty" id="empty" hidden><span>🔍</span>没有符合条件的资产</div><div class="pager" id="pager"></div><div class="pageInfo" id="pageInfo"></div></section>
+<section class="view" id="viewMe"><div class="card pad" style="margin-bottom:12px"><h3>核对规则</h3><div style="font-size:13px;line-height:1.9"><b>定位记录：</b>识别的「资产编号 / 条码编号」与台账 SAP 或 K3 资产编码一致，且唯一命中。<br><b>逐字段一致判定：</b><br>· 名称 ↔ 资产名称<br>· 设备编号 ↔ 电脑序列号或设备编号<br>· 入账日期 ↔ 资本化日期<br>· 条码编号 ↔ SAP 或 K3 资产编码<br><b>责任部门</b>仅供参考，不计入一致性判定。<br>比较时忽略大小写、全半角与空格；日期统一为 YYYY-MM-DD。</div></div><div class="card pad"><h3>当前盘点人</h3><div class="metaRow"><span>姓名</span><b id="meName">-</b></div><div class="metaRow"><span>账号</span><b id="meAccount">-</b></div><div class="metaRow"><span>用户组</span><b id="meGroup">-</b></div><button class="btn full" id="editUser" style="margin-top:12px">修改盘点人信息</button></div></section></main>
+<nav class="nav" aria-label="盘点导航"><button type="button" class="active" data-view="viewHome"><span aria-hidden="true">🏠</span>盘点</button><button type="button" data-view="viewList"><span aria-hidden="true">📋</span>清单盘点</button><button type="button" data-view="viewMe"><span aria-hidden="true">👤</span>我的</button></nav></div>
+<div class="mask" id="quickMask"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
+<button class="closeX" id="closeQuick" type="button" aria-label="关闭快速盘点">×</button><h2 id="quickTitle">快速盘点</h2>
+<p id="quickHint" class="hint">拍摄资产标签，或从相册选择照片。</p>
+<div id="quickEmpty"><button type="button" class="photoLauncher" id="quickCamera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="M8 8.5h2l1-1.5h2l1 1.5h2a1 1 0 0 1 1 1V15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="12.2" r="2"/></svg><span>点击拍照</span></button><button type="button" class="btn full" id="quickGallery">从相册选择</button></div>
+<p id="quickMsg" role="status"></p>
+<div id="quickEdit" hidden><div class="cropStage"><div class="cropSurface" id="cropSurface"><img id="cropPhoto" alt="待识别的资产标签照片" draggable="false"><div id="cropBox" class="cropBox" hidden></div></div></div>
+<p class="cropNote">有多张标签时，拖动框选其中一张。未框选时识别整张照片。</p>
+<div class="cropTools"><button type="button" class="btn" id="quickRetake">重新拍照</button><button type="button" class="btn" id="quickReplace">更换照片</button><button type="button" class="btn" id="quickReset">使用整图</button></div>
+<button type="button" class="btn primary" id="quickConfirm">开始识别</button></div></div></div>
+<div class="mask" id="resultMask"><div class="sheet" role="dialog" aria-modal="true"><button class="closeX" data-close=resultMask aria-label="关闭">×</button><h2>识别核对结果</h2><p class="hint" id="resultHint"></p><img class="photoThumb" id="resultPhoto" alt="资产标识照片"><div class="found" id="found"></div><div id="fields"></div><div class="summary" id="summary"></div><div class="sheetActions"><button id=editAiBtn class="btn " >修正识别值</button><button id=confirmBtn class="btn primary" >确认写入盘点</button></div></div></div>
+<div class="mask" id="editMask"><div class="sheet" role="dialog" aria-modal="true"><button class="closeX" data-close=editMask aria-label="关闭">×</button><h2>人工修正识别结果</h2><p class="hint">仅修正本次识别文本，保存后重新匹配并核对。不会修改固定台账。</p><div class="editGrid" id="editFields"></div><div class="sheetActions"><button  class="btn " data-close=editMask>取消</button><button id=saveEdit class="btn primary" >保存并重新核对</button></div></div></div>
+<div class="mask" id="confirmMask"><div class="sheet" role="dialog" aria-modal="true"><button class="closeX" data-close=confirmMask aria-label="关闭">×</button><h2 id="confirmTitle">确认写入盘点</h2><p class="hint" id="confirmText"></p><div class="sheetActions"><button id=backToResult class="btn " >返回检查</button><button id=confirmSave class="btn primary" >确认写入</button></div></div></div>
+<div class="mask" id="historyMask"><div class="sheet" role="dialog" aria-modal="true"><button class="closeX" data-close=historyMask aria-label="关闭">×</button><h2 id="historyTitle">盘点历史</h2><p class="hint" id="historyHint"></p><div id="historyList"></div></div></div>
+<div class="mask" id="setupMask"><div class="sheet" role="dialog" aria-modal="true"><button class="closeX" type="button" data-close="setupMask" aria-label="关闭设置">×</button><h2>盘点人设置</h2><p class="hint">请填写盘点人信息，用于盘点记录署名。</p><div class="field"><label for="setupGroup">用户组（UserGroup）</label><input id="setupGroup" placeholder="如 RMDx Hangzhou"></div><div class="field"><label for="setupName">姓名 *</label><input id="setupName" placeholder="请输入姓名"></div><div class="field"><label for="setupAccount">账号 / 工号</label><input id="setupAccount" placeholder="选填"></div><div class="sheetActions"><button type="button" class="btn" data-close="setupMask">取消</button><button id=saveSetup class="btn primary" >保存并加载清单</button></div></div></div>
+<div class="mask" id="noticeMask"><div class="sheet center" role="dialog" aria-modal="true"><h2 id="noticeTitle">提示</h2><p class="hint" id="noticeMsg"></p><button id=noticeOk class="btn primary full" >知道了</button></div></div>
+
+<div class="wait" id="wait" role="status"><div class="waitBox"><div class="spin"></div><b id="waitTitle">正在处理</b><p id="waitMsg">请稍候…</p></div></div><div class="toast" id="toast" role="status"></div>
+<input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+
+<input type="file" id="quickCameraInput" accept="image/*" capture="environment" hidden><input type="file" id="quickGalleryInput" accept="image/*" hidden>
+<script>
+ 'use strict';
+const VER='2.0.0',PAGE_SIZE=50;
+const AI_ENDPOINT='https://0b2c7173d842e6e8a86066bea620d5.13.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/03/workflows/40657c94fa6f408f9ee2f0007f935c87/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=XcT08Jptz_-5oHAKCo5ylMIqJB9VmdzWkF8hbqshNCM';
+const API_ENDPOINT=AI_ENDPOINT;
+const AI_FUNCTION='上传AI识别图片',AI_MAX_BYTES=620*1024,AI_REQ_MAX=950*1024,AI_MAX_EDGE=1600,USER_KEY='faMobile.user.v1';
+const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s);
+let userGroup=new URLSearchParams(location.search).get('UserGroup')?.trim()||'',user=loadJSON(USER_KEY,null);
+let meta=null,records=[],activeGuid=null,depts=[],shops=[];
+let photoFile=null,photoUrl='',recognized=null,matched=null,comparison=[],deptOk=false,allMatch=false,diffCount=0,busy=false,pickedAsset=null;
+let fStatus='all',fDept='all',fShop='all',term='',page=1;
+function loadJSON(k,f){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:f}catch{return f}}
+function saveJSON(k,v){localStorage.setItem(k,JSON.stringify(v))}
+const clean=v=>v==null?'':String(v).trim();
+const norm=v=>clean(v).normalize('NFKC').replace(/\s+/g,'').toUpperCase();
+const meaningful=v=>!['','N/A','NA','NULL','无'].includes(norm(v));
+function normDate(v){
+  if(!meaningful(v))return '';
+  const t=clean(v);let m=t.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+  if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  m=t.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
+  if(m)return `${m[3]}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;
+  const d=new Date(t);return isNaN(d.getTime())?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+const eq=(a,b)=>meaningful(a)&&meaningful(b)&&norm(a)===norm(b);
+const eqAny=(a,arr)=>arr.some(b=>eq(a,b));
+const eqDate=(a,b)=>meaningful(a)&&meaningful(b)&&normDate(a)===normDate(b);
+function uuid(){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3)|8).toString(16)})}
+function localDateTime(d){const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200)}
+function openMask(id){$('#'+id).classList.add('open')}
+function closeMask(id){$('#'+id).classList.remove('open')}
+function showWait(t,m){$('#waitTitle').textContent=t;$('#waitMsg').textContent=m||'请稍候…';openMask('wait')}
+function hideWait(){closeMask('wait')}
+function notice(t,m){$('#noticeTitle').textContent=t;$('#noticeMsg').textContent=m;openMask('noticeMask')}
+async function api(Action,p={}){
+  const r=await fetch(API_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({Function:Action,Action,UserGroup:userGroup,...p})});
+  const text=await r.text();let j;try{j=JSON.parse(text)}catch{throw new Error('接口返回格式错误')}
+  if(!r.ok||j.Success===false)throw new Error(j.Message||`请求失败 HTTP ${r.status}`);
+  return j.Data??j.data??j;
+}
+async function loadData(){
+  showWait('正在加载资产清单','正在从服务器获取当前启用的清单，请稍候…');
+  try{
+    const init=await api('INITIALLOAD');activeGuid=init?.ActiveListGuid||null;meta=init?.Current?.Meta||null;
+    records=(init?.Current?.Items||[]).map(r=>({...r,status:r.InventoryCount>0?(r.LatestInventoryMatched===true?'done':r.LatestInventoryMatched===false?'exc':'rem'):'rem',times:r.InventoryCount||0}));
+    const unique=k=>[...new Set(records.map(r=>clean(r[k])).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+    depts=unique('UserDepartment');shops=unique('Workshop');fillFilterOptions();renderStats();renderMeta();renderMe();renderAssets();
+    $('#noListBanner').hidden=!!(meta&&records.length);if(meta&&records.length)toast(`已加载 ${records.length} 项资产`);
+  }catch(e){notice('加载失败',e.message||'无法获取资产清单，请检查网络后重试。')}finally{hideWait()}
+}
+function fillFilterOptions(){const options=(label,items)=>`<option value="all">${label}</option>`+items.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('');$('#fDept').innerHTML=options('全部责任部门',depts);$('#fShop').innerHTML=options('全部车间',shops)}
+const statusOf=r=>r.status||'rem';
+const assetNo=r=>clean(r.SapAssetCode)||clean(r.K3AssetCode)||'-';
+function renderStats(){const total=records.length,done=records.filter(r=>statusOf(r)==='done').length,exc=records.filter(r=>statusOf(r)==='exc').length,rem=total-done-exc,rate=total?Math.round((done+exc)/total*100):0;$('#rate').textContent=rate+'%';$('#fill').style.width=rate+'%';$('#cntDone').textContent=done;$('#cntExc').textContent=exc;$('#cntRem').textContent=rem}
+function fmtTime(v){if(!v)return '-';const d=new Date(v);return isNaN(d.getTime())?String(v):d.toLocaleString('zh-CN',{hour12:false})}
+function renderMeta(){$('#metaCard').hidden=!meta;if(!meta)return;$('#mName').textContent=meta.ListName||'-';$('#mFile').textContent=meta.OriginalFileName||'-';$('#mCount').textContent=records.length+' 项';$('#mUpload').textContent=`${meta.UploadedBy||'-'} · ${fmtTime(meta.UploadedAt)}`}
+function renderMe(){$('#meName').textContent=user?.name||'-';$('#meAccount').textContent=user?.account||'-';$('#meGroup').textContent=userGroup||'-'}
+function filteredRecords(){const t=term.trim().toLowerCase();return records.filter(r=>{
+  if(fStatus!=='all'&&statusOf(r)!==fStatus)return false;
+  if(fDept!=='all'&&clean(r.UserDepartment)!==fDept)return false;
+  if(fShop!=='all'&&clean(r.Workshop)!==fShop)return false;
+  return !t||[r.AssetName,r.SapAssetCode,r.K3AssetCode,r.ComputerSerialNumber,r.EquipmentNumber,r.UserDepartment,r.Workshop].some(v=>clean(v).toLowerCase().includes(t));
+})}
+const pill=(st,text)=>`<span class="pill ${st}">${text}</span>`;
+function renderAssets(){
+ const rows=filteredRecords(),pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));page=Math.min(Math.max(1,page),pages);
+ const slice=rows.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+ $('#listMeta').textContent=`筛选结果 ${rows.length} / 全部 ${records.length} 项 · 当前第 ${page} 页`;$('#empty').hidden=!!slice.length;
+ $('#assetList').innerHTML=slice.map((r,i)=>{
+  const st=statusOf(r),details=[['资产编号',assetNo(r)],['设备编号',r.EquipmentNumber||r.ComputerSerialNumber||'-'],['入账日期',normDate(r.CapitalizationDate)||'-'],['责任部门',r.UserDepartment||'-'],['条码编号',assetNo(r)],['归属车间',r.Workshop||'-']];
+  return `<article class="card asset" data-guid="${esc(r.AssetRowGuid)}"><div class="top"><div class="idx">${String((page-1)*PAGE_SIZE+i+1).padStart(2,'0')}</div><div class="info"><div class="nm">${esc(r.AssetName||'未命名资产')}</div><div class="grid">${details.map(([k,v])=>`<div>${k}<b>${esc(v)}</b></div>`).join('')}</div></div></div><div class="foot">${pill(st,({done:'已完成',exc:'有差异',rem:'待盘点'})[st])}<button class="historyBtn">历史</button><button class="smallBtn">去盘点</button></div></article>`;
+ }).join('');renderPager(rows.length,pages);
+}
+function renderPager(total,pages){
+ $('#pageInfo').textContent=`${total} 条结果 · 第 ${page} / ${pages} 页`;
+ let arr=[];
+ if(pages<=7)arr=Array.from({length:pages},(_,i)=>i+1);
+ else{let prev=0; for(const x of [...new Set([1,pages,page-1,page,page+1])].filter(x=>x>=1&&x<=pages).sort((a,b)=>a-b)){if(prev&&x-prev>1)arr.push('…');arr.push(x);prev=x}}
+ $('#pager').innerHTML=`<button data-p="${page-1}" ${page<=1?'disabled':''}>‹</button>`+arr.map(x=>x==='…'?'<span>…</span>':`<button data-p="${x}" class="${x===page?'active':''}">${x}</button>`).join('')+`<button data-p="${page+1}" ${page>=pages?'disabled':''}>›</button>`;
+}
+function locate(no){if(!meaningful(no))return null;const found=records.filter(r=>eqAny(no,[r.SapAssetCode,r.K3AssetCode]));if(found.length!==1)return null;const r=found[0],sap=eq(no,r.SapAssetCode);r.matchedField=sap?'SAP资产编码':'K3资产编码';r.matchedCode=sap?r.SapAssetCode:r.K3AssetCode;return r}
+const CHECKS=[
+ {key:'name',label:'名称',show:r=>r.AssetName,ok:(a,r)=>eq(a,r.AssetName)},
+ {key:'assetNo',label:'资产编号',show:r=>r.SapAssetCode||r.K3AssetCode,ok:(a,r)=>eqAny(a,[r.SapAssetCode,r.K3AssetCode])},
+ {key:'deviceNo',label:'设备编号',show:r=>[r.ComputerSerialNumber,r.EquipmentNumber].filter(meaningful).join(' / '),ok:(a,r)=>eqAny(a,[r.ComputerSerialNumber,r.EquipmentNumber])},
+ {key:'date',label:'入账日期',show:r=>normDate(r.CapitalizationDate),ok:(a,r)=>eqDate(a,r.CapitalizationDate)},
+ {key:'barcode',label:'条码编号',show:r=>r.SapAssetCode||r.K3AssetCode,ok:(a,r)=>eqAny(a,[r.SapAssetCode,r.K3AssetCode])},
+ {key:'department',label:'责任部门',show:r=>r.UserDepartment,ok:(a,r)=>eq(a,r.UserDepartment),ref:true}
+];
+function compareFields(rec,ai){return CHECKS.map(c=>({key:c.key,label:c.label,ref:!!c.ref,ai:c.key==='date'?normDate(ai?.[c.key]):clean(ai?.[c.key]),local:rec?clean(c.show(rec)):'',ok:!!rec&&c.ok(ai?.[c.key],rec)}))}
+function blobToDataUrl(blob){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result||''));fr.onerror=()=>rej(new Error('照片读取失败'));fr.readAsDataURL(blob)})}
+function loadImage(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);res(img)};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('照片无法解码，请重新拍摄'))};img.src=url})}
+function canvasToBlob(canvas,q){return new Promise((res,rej)=>canvas.toBlob(b=>b?res(b):rej(new Error('照片压缩失败')),'image/jpeg',q))}
+async function prepareImage(file){
+ if(!file)throw new Error('请先拍照或选择照片');
+ const img=await loadImage(file),sw=img.naturalWidth||img.width,sh=img.naturalHeight||img.height;if(!sw||!sh)throw new Error('无法读取照片尺寸');
+ const scale=Math.min(1,AI_MAX_EDGE/Math.max(sw,sh)),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+ if(!ctx)throw new Error('浏览器不支持照片压缩');
+ let w=Math.max(1,Math.round(sw*scale)),h=Math.max(1,Math.round(sh*scale)),q=.86;
+ for(let i=0;i<10;i++){
+  canvas.width=w;canvas.height=h;ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,w,h);
+  const blob=await canvasToBlob(canvas,q),body=JSON.stringify({Img:await blobToDataUrl(blob),Function:AI_FUNCTION});
+  if(blob.size<=AI_MAX_BYTES&&new Blob([body]).size<=AI_REQ_MAX)return {body};
+  if(q>.56)q-=.08;else{w=Math.max(640,Math.round(w*.82));h=Math.max(640,Math.round(h*.82));q=.76}
+ }
+ throw new Error('照片压缩后仍超过接口限制，请靠近标签重新拍摄');
+}
+function unwrap(payload){let v=payload;for(let i=0;i<4;i++){
+ if(typeof v==='string'){const t=v.trim();if(!t)throw new Error('AI 返回空响应');try{v=JSON.parse(t);continue}catch{throw new Error('AI 返回内容不是有效 JSON')}}
+ if(v&&typeof v==='object'&&!Array.isArray(v)){if(CHECKS.some(c=>Object.prototype.hasOwnProperty.call(v,c.label)))return v;const k=['body','data','result','output','response'].find(k=>Object.prototype.hasOwnProperty.call(v,k));if(k){v=v[k];continue}}
+ break;
+}return v}
+function normalizeAI(payload){const raw=unwrap(payload);if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('AI 响应结构无效');return Object.fromEntries(CHECKS.map(({key,label})=>{const v=raw[label]??null;return [key,typeof v==='string'?(v.trim()||null):v]}))}
+async function callAI(file){
+ const prepared=await prepareImage(file),ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),60000);
+ try{
+  const r=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:prepared.body,signal:ctrl.signal,cache:'no-store',credentials:'omit'}),text=await r.text();
+  if(!r.ok){let detail='';try{const p=JSON.parse(text);detail=p?.message||p?.body?.message||''}catch{}if(r.status===413)throw new Error('照片仍超过接口 1MB 限制，请靠近标签重新拍摄');throw new Error(detail||`AI 接口请求失败（HTTP ${r.status}）`)}
+  if(!text.trim())throw new Error('AI 接口返回空响应');let payload;try{payload=JSON.parse(text)}catch{payload=text}return normalizeAI(payload);
+ }catch(e){if(e?.name==='AbortError')throw new Error('AI 识别超时，请检查网络后重试');throw e}finally{clearTimeout(timer)}
+}
+
+function startFor(asset){pickedAsset=asset||null;$('#camInput').click()}
+function onPicked(file,input){
+ if(input)input.value='';if(!file)return;if(!file.type.startsWith('image/')){notice('提示','请选择图片文件');return}
+ photoFile=file;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);runCheck();
+}
+async function runCheck(){
+ if(busy)return;if(!photoFile){notice('提示','请先拍照或选择照片');return}
+ busy=true;showWait('正在识别资产标识','正在优化照片并调用 AI 识别，请勿重复操作…');
+ try{
+  const ai=await callAI(photoFile);
+  if(!Object.values(ai).some(v=>v!=null&&String(v).trim()!==''))throw new Error('AI 未识别到有效信息，请重新拍摄清晰的资产标识');
+  if(!meaningful(ai.assetNo))throw new Error('AI 响应缺少资产编号，无法检索资产清单');
+  $('#waitMsg').textContent='正在检索资产清单并逐字段核对…';const rec=locate(ai.assetNo);
+  if(pickedAsset&&(!rec||rec.AssetRowGuid!==pickedAsset.AssetRowGuid))throw new Error(`识别到的资产编号「${clean(ai.assetNo)}」与所选资产不符，请重新拍摄该资产的标识`);
+  recognized=ai;matched=rec;renderResult();openMask('resultMask');return true;
+ }catch(e){notice('核对失败',e.message||'识别或核对发生异常，请重新拍摄后重试')}finally{hideWait();busy=false}
+}
+function renderResult(){
+ $('#resultPhoto').src=photoUrl;$('#resultHint').textContent=matched?'已定位到目标资产，请核对字段':'未能定位目标资产';
+ $('#found').className='found'+(matched?'':' fail');
+ $('#found').textContent=matched?`资产编号 ${clean(recognized.assetNo)} · 匹配字段：${matched.matchedField}（${matched.matchedCode||'-'}）`:`资产编号 ${clean(recognized.assetNo)||'未识别'} · 未唯一匹配到清单记录`;
+ comparison=compareFields(matched,recognized);diffCount=comparison.filter(x=>!x.ref&&!x.ok).length;allMatch=!!matched&&diffCount===0;deptOk=!!matched&&comparison.find(x=>x.key==='department')?.ok===true;
+ $('#fields').innerHTML=comparison.map(x=>`<div class="fieldRow ${x.ok?'':'diff'}"><b>${x.label}${x.ref?'<small>参考</small>':''}</b><div class="vals"><small>AI 识别</small><div>${esc(x.ai||'未识别')}</div><small style="margin-top:4px">台账值</small><div class="local">${esc(x.local||'无数据')}</div></div><span class="tag ${x.ok?'ok':'no'}">${x.ok?'一致':'差异'}</span></div>`).join('');
+ const s=$('#summary');s.className='summary '+(allMatch?'ok':'fail');
+ s.innerHTML=!matched?'未找到唯一目标资产<small>请修正资产编号后再试，未匹配成功前不能写入盘点</small>':allMatch?'5 项核心字段全部一致<small>责任部门仅供参考，可确认写入</small>':`发现 ${diffCount} 项核心字段不一致<small>确认后将记录为异常盘点</small>`;
+ $('#confirmBtn').hidden=!matched;$('#editAiBtn').hidden=!matched;
+}
+function openEdit(){if(!recognized)return;$('#editFields').innerHTML=CHECKS.map(({label,key})=>`<div class="field"><label for="edit-${key}">${label}</label><input id="edit-${key}" data-k="${key}" value="${esc(clean(recognized[key]))}"></div>`).join('');openMask('editMask')}
+function saveEdit(){const edited={...recognized};all('#editFields input').forEach(i=>edited[i.dataset.k]=i.value.trim()||null);const rec=locate(edited.assetNo);if(pickedAsset&&(!rec||rec.AssetRowGuid!==pickedAsset.AssetRowGuid)){notice('提示','修正后的资产编号与所选资产不符');return}recognized=edited;matched=rec;closeMask('editMask');renderResult()}
+function askConfirm(){
+ if(!matched)return;const diff=diffCount>0;$('#confirmTitle').textContent=diff?'确认异常盘点':'确认正常盘点';
+ $('#confirmText').textContent=diff?`仍有 ${diffCount} 项核心字段不一致，确认后将保存识别值、台账值与差异明细，并计入异常项。`:'5 项核心字段全部一致，确认后将保存本次盘点结果。';
+ closeMask('resultMask');openMask('confirmMask');
+}
+async function doSave(){
+ if(!matched)return;closeMask('confirmMask');showWait('正在写入盘点结果','正在保存盘点记录，请稍候…');
+ try{
+  const c=k=>comparison.find(x=>x.key===k)?.ok===true;
+  const summary=[
+   `AI识别：名称=${clean(recognized.name)}；资产编号=${clean(recognized.assetNo)}；设备编号=${clean(recognized.deviceNo)}；入账日期=${clean(recognized.date)}；责任部门=${clean(recognized.department)}；条码编号=${clean(recognized.barcode)}`,
+   `核对结果：${diffCount?`${diffCount}项核心字段不一致`:'5项核心字段全部一致'}`,
+   `台账值：资产名称=${clean(matched.AssetName)}；电脑序列号=${clean(matched.ComputerSerialNumber)}；设备编号=${clean(matched.EquipmentNumber)}；资本化日期=${clean(matched.CapitalizationDate)}；SAP=${clean(matched.SapAssetCode)}；K3=${clean(matched.K3AssetCode)}`,
+   `差异明细：${comparison.filter(x=>!x.ref&&!x.ok).map(x=>x.label).join('、')||'无'}`
+  ].join('\n');
+  await api('CREATEINVENTORY',{
+   RowGuid:uuid(),AssetRowGuid:matched.AssetRowGuid,InventoryPerson:user?.name||'',InventoryPersonAccount:user?.account||'',InventoryAt:localDateTime(new Date()),
+   ActualAssetNumber:clean(recognized.assetNo),ActualDeviceNumber:clean(recognized.deviceNo),ActualAssetName:clean(recognized.name),
+   ActualCapitalizationDateText:clean(recognized.date),ActualCapitalizationDate:normDate(recognized.date)||null,ActualResponsibleDepartment:clean(recognized.department),
+   AssetNumberIsMatched:String(c('assetNo')),DeviceNumberIsMatched:String(c('deviceNo')),AssetNameIsMatched:String(c('name')),CapitalizationDateIsMatched:String(c('date')),DepartmentIsMatched:String(deptOk),AllInformationIsMatched:String(allMatch),InventorySummary:summary
+  });
+  closeMask('resultMask');matched.status=diffCount?'exc':'done';matched.times=(matched.times||0)+1;renderStats();renderAssets();
+  notice(diffCount?'异常盘点已记录':'盘点结果已记录',diffCount?`已保存 ${diffCount} 项差异，异常统计已更新。`:'本次盘点结果已保存到服务器。');resetPhoto();
+ }catch(e){notice('写入失败',e.message||'盘点记录保存失败，请重试');if(matched)openMask('resultMask')}finally{hideWait()}
+}
+function resetPhoto(){photoFile=null;if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=''}recognized=null;matched=null;comparison=[];pickedAsset=null}
+async function showHistory(guid){
+ const r=records.find(x=>x.AssetRowGuid===guid);if(!r)return;
+ $('#historyTitle').textContent=`盘点历史 · ${r.AssetName||''}`;$('#historyHint').textContent=`资产编号 ${assetNo(r)} · 共 ${r.times||0} 次盘点`;
+ $('#historyList').innerHTML='<p class="hint">正在加载历史记录…</p>';openMask('historyMask');
+ try{
+  const d=await api('GETINVENTORYHISTORY',{AssetRowGuid:guid}),items=d?.Items||[];
+  $('#historyList').innerHTML=items.length?items.map(h=>{
+   const ok=h.AllInformationIsMatched===true;
+   return `<div class="hist"><div class="t"><span>${esc(fmtTime(h.InventoryAt))}</span>${pill(ok?'done':'exc',ok?'全部一致':'存在差异')}</div><div class="d">盘点人：${esc(h.InventoryPerson||'-')}${h.InventoryPersonAccount?'（'+esc(h.InventoryPersonAccount)+'）':''}</div><div class="d" style="margin-top:4px">识别值：${esc([h.ActualAssetNumber,h.ActualDeviceNumber,h.ActualAssetName,h.ActualCapitalizationDateText].filter(meaningful).join(' / ')||'-')}</div>${h.InventorySummary?`<div class="d" style="margin-top:4px;white-space:pre-wrap">${esc(h.InventorySummary)}</div>`:''}</div>`;
+  }).join(''):'<div class="empty"><span>🗂️</span>暂无盘点记录</div>';
+ }catch(e){$('#historyList').innerHTML=`<div class="banner err">${esc(e.message)}</div>`}
+}
+function openSetup(){
+ $('#setupGroup').value=userGroup;$('#setupGroup').disabled=!!new URLSearchParams(location.search).get('UserGroup');
+ $('#setupName').value=user?.name||'';$('#setupAccount').value=user?.account||'';openMask('setupMask');
+}
+all('[data-close]').forEach(b=>b.onclick=()=>closeMask(b.dataset.close));
+all('.nav button').forEach(b=>b.onclick=()=>{all('.nav button').forEach(x=>x.classList.remove('active'));all('.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.view).classList.add('active')});
+$('#modeList').onclick=()=>$('[data-view="viewList"]').click();
+$('#refreshBtn').onclick=loadData;
+$('#settingBtn').onclick=openSetup;
+$('#search').oninput=e=>{term=e.target.value;page=1;renderAssets()};
+$('#fStatus').onchange=e=>{fStatus=e.target.value;page=1;renderAssets()};
+$('#fDept').onchange=e=>{fDept=e.target.value;page=1;renderAssets()};
+$('#fShop').onchange=e=>{fShop=e.target.value;page=1;renderAssets()};
+$('#resetFilter').onclick=()=>{term='';fStatus=fDept=fShop='all';page=1;$('#search').value='';$('#fStatus').value=$('#fDept').value=$('#fShop').value='all';renderAssets()};
+$('#pager').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;page=Number(b.dataset.p);renderAssets()};
+$('#assetList').onclick=e=>{const card=e.target.closest('.asset');if(!card)return;const r=records.find(x=>x.AssetRowGuid===card.dataset.guid);if(!r)return;if(e.target.closest('.smallBtn'))startFor(r);else showHistory(r.AssetRowGuid)};
+$('#camInput').onchange=e=>onPicked(e.target.files[0],e.target);
+$('#editAiBtn').onclick=openEdit;$('#saveEdit').onclick=saveEdit;$('#confirmBtn').onclick=askConfirm;$('#confirmSave').onclick=doSave;
+$('#backToResult').onclick=()=>{closeMask('confirmMask');openMask('resultMask')};
+$('#noticeOk').onclick=()=>closeMask('noticeMask');$('#editUser').onclick=openSetup;
+$('#saveSetup').onclick=()=>{const name=$('#setupName').value.trim();if(!name){notice('提示','请填写姓名');return}userGroup=$('#setupGroup').value.trim()||userGroup;user={name,account:$('#setupAccount').value.trim(),verifiedAt:new Date().toISOString()};saveJSON(USER_KEY,user);closeMask('setupMask');renderMe();loadData()};
+
+let draft=null,draftUrl='',selection=null,drag=null,revision=0,submitting=false;
+const surface=$('#cropSurface'), image=$('#cropPhoto'), box=$('#cropBox'), message=$('#quickMsg'), submit=$('#quickConfirm');
+function paint(r){box.hidden=!r;if(r)Object.assign(box.style,{left:r.x*100+'%',top:r.y*100+'%',width:r.w*100+'%',height:r.h*100+'%'})}
+const clamp=v=>Math.max(0,Math.min(1,v));
+function at(e){const r=surface.getBoundingClientRect();return {x:clamp((e.clientX-r.left)/(r.width||1)),y:clamp((e.clientY-r.top)/(r.height||1))}}
+function rect(a,b){return {x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)}}
+function clearDraft(){revision++;draft=null;drag=null;selection=null;image.removeAttribute('src');if(draftUrl)URL.revokeObjectURL(draftUrl);draftUrl='';paint(null);message.textContent='';submit.disabled=false;$('#quickEdit').hidden=true;$('#quickEmpty').hidden=false;$('#quickHint').textContent='拍摄资产标签，或从相册选择照片。'}
+function pick(id){if(submitting)return;const input=$('#'+id);input.value='';input.click()}
+async function useDraft(file){
+ if(!file||!$('#quickMask').classList.contains('open'))return;
+ if(file.type&&!file.type.startsWith('image/')){message.textContent='请选择图片文件。';return}
+ const token=++revision;message.textContent='正在读取照片…';submit.disabled=true;
+ try{await loadImage(file);if(token!==revision)return;const next=URL.createObjectURL(file);if(draftUrl)URL.revokeObjectURL(draftUrl);draftUrl=next;image.src=next;draft=file;selection=null;drag=null;paint(null);$('#quickEmpty').hidden=true;$('#quickEdit').hidden=false;$('#quickHint').textContent='在照片上框选要识别的资产标签。';message.textContent=''}
+ catch(e){if(token===revision)message.textContent=e.message||'无法读取照片。'}finally{if(token===revision)submit.disabled=false}
+}
+surface.addEventListener('pointerdown',e=>{if(!draft||submitting||submit.disabled||drag||e.button!==0)return;e.preventDefault();drag={id:e.pointerId,a:at(e)};surface.setPointerCapture(e.pointerId);paint(rect(drag.a,drag.a))});
+surface.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId)paint(rect(drag.a,at(e)))});
+surface.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const r=rect(drag.a,at(e)),bounds=surface.getBoundingClientRect();drag=null;if(r.w*bounds.width>=10&&r.h*bounds.height>=10){selection=r;message.textContent=''}else{message.textContent='选区太小，请重新框选整张标签。'}paint(selection)});
+for(const event of ['pointercancel','lostpointercapture'])surface.addEventListener(event,e=>{if(drag?.id===e.pointerId){drag=null;paint(selection)}});
+function cropPixels(r,w,h){const x=Math.min(w-1,Math.floor(r.x*w+1e-8)),y=Math.min(h-1,Math.floor(r.y*h+1e-8));return {x,y,w:Math.max(1,Math.min(w,Math.ceil((r.x+r.w)*w-1e-8))-x),h:Math.max(1,Math.min(h,Math.ceil((r.y+r.h)*h-1e-8))-y)}}
+async function cropDraft(file,r){
+ if(!r)return file;
+ const img=await loadImage(file),bounds=cropPixels(r,img.naturalWidth,img.naturalHeight),ratio=Math.min(1,AI_MAX_EDGE/Math.max(bounds.w,bounds.h));
+ const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bounds.w*ratio));canvas.height=Math.max(1,Math.round(bounds.h*ratio));
+ const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw new Error('无法裁剪照片，请重试。');
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingQuality='high';ctx.drawImage(img,bounds.x,bounds.y,bounds.w,bounds.h,0,0,canvas.width,canvas.height);return canvasToBlob(canvas,.95);
+}
+$('#modeQuick').onclick=()=>{clearDraft();openMask('quickMask');pick('quickCameraInput')};
+$('#closeQuick').onclick=()=>{if(!submitting){closeMask('quickMask');clearDraft()}};
+$('#quickCamera').onclick=$('#quickRetake').onclick=()=>pick('quickCameraInput');
+$('#quickGallery').onclick=$('#quickReplace').onclick=()=>pick('quickGalleryInput');
+for(const id of ['quickCameraInput','quickGalleryInput'])$('#'+id).onchange=e=>{const f=e.target.files[0];e.target.value='';useDraft(f)};
+$('#quickReset').onclick=()=>{if(!submitting){selection=null;paint(null);message.textContent=''}};
+submit.onclick=async()=>{
+ if(!draft||busy||drag||submitting||submit.disabled||message.textContent.startsWith('选区太小'))return;
+ submitting=true;submit.disabled=true;message.textContent='';
+ try{const f=await cropDraft(draft,selection);pickedAsset=null;if(photoUrl)URL.revokeObjectURL(photoUrl);photoFile=f;photoUrl=URL.createObjectURL(f);closeMask('quickMask');if(await runCheck())clearDraft();else{URL.revokeObjectURL(photoUrl);photoUrl='';photoFile=null;openMask('quickMask')}}
+ catch(e){message.textContent=e.message||'无法处理照片，请重试。'}finally{submitting=false;submit.disabled=false}
+};
+
+(function init(){if(!userGroup||!user?.name){openSetup();return}renderMe();loadData()})();
+
+</script>
+</body></html>
